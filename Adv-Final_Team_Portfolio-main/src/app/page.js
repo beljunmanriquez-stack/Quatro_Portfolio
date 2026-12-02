@@ -1,6 +1,23 @@
-import { createClient } from '@supabase/supabase-js';
+import Navbar from "@/components/Navbar";
+import HeroSlider from "@/components/HeroSlider";
+import Services from "@/components/Services";
+import About from "@/components/About";
+import Works from "@/components/Works";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main id="main">
+        <HeroSlider />
+        <Services />
+        <About />
+        <Works />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
