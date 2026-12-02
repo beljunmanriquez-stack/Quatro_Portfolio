@@ -17,6 +17,7 @@ export default function Contact() {
     details: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [copyState, setCopyState] = useState("idle");
 
   const isOtherService = form.service === "Others";
   const resolvedService = isOtherService
@@ -38,24 +39,109 @@ export default function Contact() {
     setSubmitted(true);
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    }
+  };
+
   return (
     <section id="contact" className="contact-section section" aria-labelledby="contact-title" ref={ref}>
       <div className="hs-grid-bg" aria-hidden="true" />
-      <div className="container">
-        <div className="contact-card" data-reveal>
+      <div className="container contact-layout">
+        <section className="contact-panel contact-info-panel" aria-labelledby="contact-title" data-reveal>
           <header className="contact-header">
             <span className="section-eyebrow">START A CONVERSATION</span>
-            <h2 className="contact-heading" id="contact-title">CONTACT</h2>
+            <h2 className="contact-heading" id="contact-title">Get in Touch</h2>
             <p className="contact-lead">
               Have a website, brand identity, or UI/UX project in mind? Send our team a brief and
               we&apos;ll respond within 24 hours.
             </p>
           </header>
 
+          <div className="contact-availability">
+            <span className="footer-status-dot" aria-hidden="true" />
+            <span>{site.availability}</span>
+          </div>
+
+          <ul className="contact-info-list">
+            <li className="contact-info-item">
+              <span className="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <div className="contact-info-copy">
+                <span className="contact-info-label">Email</span>
+                <a className="contact-info-value" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+              <button type="button" className="contact-copy-btn" onClick={copyEmail}>
+                {copyState === "copied" ? "Copied" : "Copy"}
+              </button>
+            </li>
+            <li className="contact-info-item">
+              <span className="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <div className="contact-info-copy">
+                <span className="contact-info-label">Studio Location</span>
+                <span className="contact-info-value">{site.school}</span>
+                <span className="contact-info-detail">{site.location} · PHT</span>
+              </div>
+            </li>
+            <li className="contact-info-item">
+              <span className="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div className="contact-info-copy">
+                <span className="contact-info-label">Turnaround</span>
+                <span className="contact-info-value">{site.responseTime}</span>
+                <span className="contact-info-detail">We&apos;ll be in touch after reviewing your brief.</span>
+              </div>
+            </li>
+          </ul>
+
+          {copyState !== "idle" && (
+            <p className="contact-copy-status" role="status">
+              {copyState === "copied"
+                ? "Email address copied."
+                : "Could not copy the email address. Please use the email link instead."}
+            </p>
+          )}
+
+          <div className="contact-specialties">
+            <h3 className="contact-info-label">QUATRO CORE SPECIALTIES</h3>
+            <ul>
+              {["UI/UX Design", "Next.js Dev", "Brand Identity", "Graphic Art"].map((specialty) => (
+                <li key={specialty}>{specialty}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="contact-panel contact-form-panel" aria-labelledby="contact-form-title" data-reveal>
+          <header className="contact-header">
+            <span className="section-eyebrow">PROJECT INQUIRY</span>
+            <h2 className="contact-heading" id="contact-form-title">Send a Brief</h2>
+            <p className="contact-lead">
+              Fill out the fields below and our quartet will review your project scope.
+            </p>
+          </header>
+
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="contact-row">
               <div className="contact-field">
-                <label htmlFor="contact-name">YOUR NAME</label>
+                <label htmlFor="contact-name">YOUR NAME *</label>
                 <input
                   id="contact-name"
                   name="name"
@@ -68,7 +154,7 @@ export default function Contact() {
               </div>
 
               <div className="contact-field">
-                <label htmlFor="contact-email">EMAIL ADDRESS</label>
+                <label htmlFor="contact-email">EMAIL ADDRESS *</label>
                 <input
                   id="contact-email"
                   name="email"
@@ -128,7 +214,7 @@ export default function Contact() {
             )}
 
             <div className="contact-field">
-              <label htmlFor="contact-details">PROJECT DETAILS</label>
+              <label htmlFor="contact-details">PROJECT DETAILS *</label>
               <textarea
                 id="contact-details"
                 name="details"
@@ -155,7 +241,7 @@ export default function Contact() {
               </p>
             )}
           </form>
-        </div>
+        </section>
       </div>
     </section>
   );
