@@ -123,6 +123,16 @@ export default function WorkDialog({ work, onClose, onOpenLead }) {
                   Visit Live Site
                 </a>
               )}
+              {work.repositoryUrl && (
+                <a
+                  href={work.repositoryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="work-dialog-live-btn"
+                >
+                  View Repository
+                </a>
+              )}
               <button
                 type="button"
                 className="work-dialog-lead-btn"
