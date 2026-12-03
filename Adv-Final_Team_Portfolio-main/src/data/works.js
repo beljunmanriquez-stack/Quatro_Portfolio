@@ -3,7 +3,7 @@ export const worksIntro = {
   title: "WORKS",
 };
 
-export const workCategories = ["All", "UI/UX", "Branding", "Graphic Design", "Web Dev"];
+export const workCategories = ["All", "UI/UX", "Graphic Design", "Web Dev", "Mobile App"];
 
 export const works = [
   {
@@ -100,7 +100,7 @@ export const works = [
   },
   {
     id: "canopy",
-    category: "UI/UX",
+    category: "Mobile App",
     badge: "Case Study",
     tags: ["Android", "Java", "Mobile App"],
     title: "Canopy",
@@ -149,7 +149,7 @@ export const works = [
   },
   {
     id: "android-auth-app",
-    category: "UI/UX",
+    category: "Mobile App",
     badge: "Case Study",
     tags: ["Android", "Authentication", "Mobile App"],
     title: "Android Auth App",
