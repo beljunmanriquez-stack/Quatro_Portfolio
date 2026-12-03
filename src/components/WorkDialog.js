@@ -107,7 +107,7 @@ export default function WorkDialog({ work, onClose, onOpenLead }) {
           </div>
 
           <div className="work-dialog-footer">
-            <ul className="work-dialog-tags" aria-label="Technologies used">
+            <ul className="work-dialog-tags" aria-label="Tools and disciplines">
               {work.tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}

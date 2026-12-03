@@ -33,11 +33,12 @@ export const members = [
       "Crafts cohesive visual identities, typography systems, and digital campaign assets that give brands an unmistakable presence.",
     bio: "Kemberly oversees brand storytelling and visual consistency across client deliverables, specializing in vector illustration, editorial layouts, and color systems that resonate across digital and print touchpoints.",
     contributions: [
-      "Develops visual identity guidelines across client projects",
+      "Created editorial cover layouts and promotional campaign graphics",
       "Created custom vector icon suites and typographic hierarchies",
       "Leads creative direction and client presentation decks",
     ],
     skills: ["Illustrator", "Photoshop", "Canva", "Figma"],
+    featuredWorkId: "kemberly-graphic-designs",
   },
   {
     id: "barayuga",
@@ -83,6 +84,6 @@ export const members = [
 
 export const aboutStats = [
   { value: "4", label: "Team Members", accent: "blue" },
-  { value: "9", label: "Featured Projects", accent: "white" },
+  { value: "10", label: "Featured Projects", accent: "white" },
   { value: "4", label: "Service Areas", accent: "blue" },
 ];

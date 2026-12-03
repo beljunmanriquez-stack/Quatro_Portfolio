@@ -49,6 +49,30 @@ export const works = [
     ],
   },
   {
+    id: "kemberly-graphic-designs",
+    category: "Graphic Design",
+    badge: "Portfolio Collection",
+    tags: ["Photoshop", "Illustrator", "Editorial Design"],
+    title: "Kemberly Graphic Design Collection",
+    description:
+      "A collection of editorial cover layouts and promotional graphics for fashion, footwear, and beverage concepts.",
+    leadId: "magandam",
+    leadName: "KEMBERLY MAGANDAM",
+    gradient: "linear-gradient(135deg, #a68f82 0%, #51433e 52%, #201c20 100%)",
+    thumbnail: "/images/works/kemberly-coffee-promo.png",
+    thumbnailFit: "contain",
+    challenge:
+      "Balance editorial typography, portrait imagery, and product messaging across magazine-cover and promotional designs.",
+    outcome:
+      "A four-piece collection featuring two editorial cover concepts and two product-promotion graphics.",
+    images: [
+      "/images/works/kemberly-vogue-cover-1.png",
+      "/images/works/kemberly-vogue-cover-2.png",
+      "/images/works/kemberly-sneaker-promo.png",
+      "/images/works/kemberly-coffee-promo.png",
+    ],
+  },
+  {
     id: "burger-hauz",
     category: "Web Dev",
     badge: "Live Project",
