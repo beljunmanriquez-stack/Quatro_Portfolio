@@ -26,9 +26,12 @@ export default function Works() {
     return () => window.removeEventListener("quatro:works-filter", handleWorksFilter);
   }, []);
 
-  const filteredWorks = works.filter((item) => (
+  const matchesWork = (item) => (
     (activeCategory === "All" || item.category === activeCategory) &&
     (!activeLeadId || item.leadId === activeLeadId)
+  );
+  const filteredWorks = works.filter((item) => (
+    matchesWork(item)
   ));
 
   const openLeadProfile = (leadId) => {
@@ -37,7 +40,12 @@ export default function Works() {
   };
 
   return (
-    <section id="works" className="works-section section" aria-labelledby="works-title" ref={ref}>
+    <section
+      id="works"
+      className="works-section section"
+      aria-labelledby="works-title"
+      ref={ref}
+    >
       <div className="hs-grid-bg" aria-hidden="true" />
       <div className="container">
         <div className="works-top" data-reveal>
@@ -64,7 +72,10 @@ export default function Works() {
               <select
                 aria-label="Filter works by creator"
                 value={activeLeadId}
-                onChange={(event) => setActiveLeadId(event.target.value)}
+                onChange={(event) => {
+                  setActiveLeadId(event.target.value);
+                  setActiveCategory("All");
+                }}
               >
                 <option value="">All Creators</option>
                 {members.map((member) => (
@@ -76,93 +87,101 @@ export default function Works() {
         </div>
 
         <ul className="works-grid">
-          {filteredWorks.map((work, index) => (
-            <li
-              key={work.id}
-              className="work-card"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 90}ms` }}
-              onClick={(event) => {
-                if (!event.target.closest("button")) setSelectedWork(work);
-              }}
-              onKeyDown={(event) => {
-                if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
-                  event.preventDefault();
-                  setSelectedWork(work);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`Open ${work.title} case study`}
-            >
-              <div
-                className={`work-card-banner ${work.thumbnail ? "has-thumbnail" : ""}`}
-                style={{ background: work.gradient }}
+          {works.map((work) => {
+            const isFilteredOut = !matchesWork(work);
+
+            return (
+              <li
+                key={work.id}
+                className={`work-card ${isFilteredOut ? "is-filtered-out" : ""}`}
+                aria-hidden={isFilteredOut}
+                onClick={(event) => {
+                  if (!event.target.closest("button")) setSelectedWork(work);
+                }}
+                onKeyDown={(event) => {
+                  if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault();
+                    setSelectedWork(work);
+                  }
+                }}
+                tabIndex={isFilteredOut ? -1 : 0}
+                role="button"
+                aria-label={`Open ${work.title} case study`}
               >
-                {work.thumbnail && (
-                  <>
-                    <Image
-                      src={work.thumbnail}
-                      alt=""
-                      fill
-                      sizes="(max-width: 760px) 90vw, 33vw"
-                      className={`work-card-thumbnail ${work.thumbnailFit === "contain" ? "is-contained" : ""}`}
-                    />
-                    <div className="work-card-thumbnail-overlay" aria-hidden="true" />
-                  </>
-                )}
-                {!work.thumbnail && work.images?.length > 0 && (
-                  <div className="work-card-image-grid" aria-label={`${work.title} preview`}>
-                    {work.images.slice(0, 3).map((image, imageIndex) => (
+                <div
+                  className={`work-card-banner ${work.thumbnail ? "has-thumbnail" : ""}`}
+                  style={{ background: work.gradient }}
+                >
+                  {work.thumbnail && (
+                    <>
                       <Image
-                        key={image}
-                        src={image}
+                        src={work.thumbnail}
                         alt=""
                         fill
-                        sizes="(max-width: 760px) 28vw, 160px"
-                        className={`work-card-image work-card-image-${imageIndex + 1}`}
+                        sizes="(max-width: 760px) 90vw, 33vw"
+                        className={`work-card-thumbnail ${work.thumbnailFit === "contain" ? "is-contained" : ""}`}
                       />
+                      <div className="work-card-thumbnail-overlay" aria-hidden="true" />
+                    </>
+                  )}
+                  {!work.thumbnail && work.images?.length > 0 && (
+                    <div className="work-card-image-grid" aria-label={`${work.title} preview`}>
+                      {work.images.slice(0, 3).map((image, imageIndex) => (
+                        <Image
+                          key={image}
+                          src={image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 760px) 28vw, 160px"
+                          className={`work-card-image work-card-image-${imageIndex + 1}`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <div className="work-card-badges">
+                    <span className="work-pill">{work.category}</span>
+                    <span className="work-pill is-subtle">{work.badge}</span>
+                  </div>
+                  <div className="work-card-tags">
+                    {work.tags.map((tag) => (
+                      <span key={tag} className="work-tag">{tag}</span>
                     ))}
                   </div>
-                )}
-                <div className="work-card-badges">
-                  <span className="work-pill">{work.category}</span>
-                  <span className="work-pill is-subtle">{work.badge}</span>
                 </div>
-                <div className="work-card-tags">
-                  {work.tags.map((tag) => (
-                    <span key={tag} className="work-tag">{tag}</span>
-                  ))}
-                </div>
-              </div>
 
-              <div className="work-card-body">
-                <h3 className="work-card-title">{work.title}</h3>
-                <p className="work-card-desc">{work.description}</p>
+                <div className="work-card-body">
+                  <h3 className="work-card-title">{work.title}</h3>
+                  <p className="work-card-desc">{work.description}</p>
 
-                <div className="work-card-footer">
-                  <span className="work-lead">
-                    Lead:{" "}
+                  <div className="work-card-footer">
+                    <span className="work-lead">
+                      Lead:{" "}
+                      <button
+                        type="button"
+                        className="work-lead-link"
+                        onClick={() => openLeadProfile(work.leadId)}
+                      >
+                        {work.leadName}
+                      </button>
+                    </span>
                     <button
                       type="button"
-                      className="work-lead-link"
-                      onClick={() => openLeadProfile(work.leadId)}
+                      className="work-inspect-btn"
+                      onClick={() => setSelectedWork(work)}
                     >
-                      {work.leadName}
+                      <span>Inspect</span>
+                      <span aria-hidden="true">↗</span>
                     </button>
-                  </span>
-                  <button
-                    type="button"
-                    className="work-inspect-btn"
-                    onClick={() => setSelectedWork(work)}
-                  >
-                    <span>Inspect</span>
-                    <span aria-hidden="true">↗</span>
-                  </button>
+                  </div>
                 </div>
-              </div>
+              </li>
+            );
+          })}
+          {filteredWorks.length === 0 && (
+            <li className="works-empty-state" role="status">
+              No projects match these filters. Try another category or creator.
             </li>
-          ))}
+          )}
         </ul>
       </div>
 

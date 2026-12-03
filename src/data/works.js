@@ -59,7 +59,7 @@ export const works = [
     leadId: "manriquez",
     leadName: "BELJUN MANRIQUEZ",
     gradient: "linear-gradient(135deg, #ef7f32 0%, #bd3f1d 52%, #4a1721 100%)",
-    thumbnail: "/images/works/beljun-burger-hauz.png",
+    thumbnail: "/images/works/burger-hauz-thumbnail-v2.png",
     challenge:
       "Present a warm, food-forward brand experience while keeping menu information, team stories, and contact actions clear across mobile and desktop.",
     outcome:
