@@ -156,6 +156,7 @@ export const works = [
     description: "An Android application centered on user authentication.",
     leadId: "go",
     leadName: "KURT GO",
+    repositoryUrl: "https://github.com/kurtgo0523/Android-Firebase-Auth-App",
     gradient: "linear-gradient(135deg, #84cc16 0%, #16a34a 52%, #14532d 100%)",
     challenge:
       "Provide Android users with a clear and straightforward authentication experience.",
