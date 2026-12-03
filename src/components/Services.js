@@ -109,7 +109,7 @@ export default function Services() {
               </div>
               <h3 className="service-card-title">{svc.title}</h3>
               <p className="service-card-desc">{svc.description}</p>
-              <ul className="service-tags" aria-label={`${svc.title} technologies`}>
+              <ul className="service-tags" aria-label={`${svc.title} tools and focus areas`}>
                 {svc.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}

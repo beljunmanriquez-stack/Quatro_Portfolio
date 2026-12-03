@@ -9,33 +9,33 @@ export const services = [
   {
     id: "ui-ux-design",
     icon: "layout",
-    title: "UI/UX & Web Design",
+    title: "UI/UX & Product Design",
     description:
-      "Wireframing, interactive Figma prototypes, and scalable responsive design systems.",
+      "Plan clear user flows and design intuitive interfaces for web and mobile applications.",
     tags: ["Figma", "Prototyping"],
   },
   {
     id: "nextjs-web-dev",
     icon: "code",
-    title: "Next.js Web Development",
+    title: "Website & E-commerce Development",
     description:
-      "Fast, SEO-ready websites and custom web applications built with modern React & TypeScript.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
+      "Build responsive websites and online stores for businesses, restaurants, and digital products.",
+    tags: ["HTML", "CSS", "JavaScript"],
   },
   {
-    id: "brand-identity",
-    icon: "pen",
-    title: "Brand Identity & Vector Art",
+    id: "mobile-app-development",
+    icon: "code",
+    title: "Mobile App Development",
     description:
-      "Distinctive logos, custom iconography, and cohesive brand visual guidelines.",
-    tags: ["Illustrator", "Branding"],
+      "Develop mobile experiences for Android apps, including community features and authentication.",
+    tags: ["Android", "Java", "Mobile Apps"],
   },
   {
     id: "graphic-social",
     icon: "image",
-    title: "Graphic & Social Media Assets",
+    title: "Graphic Design & Social Media Campaigns",
     description:
-      "Photo compositing, marketing collateral, and ready-to-publish campaign kits.",
-    tags: ["Photoshop", "Canva"],
+      "Create promotional graphics and social content for campaigns and digital channels.",
+    tags: ["Photoshop", "Illustrator", "Social Media"],
   },
 ];
