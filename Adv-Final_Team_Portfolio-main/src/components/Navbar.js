@@ -55,39 +55,60 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
-      <div className="container navbar-inner">
-        {/* Hamburger */}
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="primary-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <span aria-hidden="true" className="nav-toggle-bars" />
-        </button>
-
-        {/* Links */}
-        <nav id="primary-nav" className={`nav ${open ? "is-open" : ""}`} aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={activeHref === link.href ? "is-active" : ""}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+    <>
+      <div className="hero-year-mark">
+        <span>2026</span>
+        <span className="hero-year-right">
+          <a
+            href="#top"
+            className="hero-year-home"
+            aria-label="Go to Quatro home, Slide 1"
+            onClick={() => window.dispatchEvent(new Event("quatro:home"))}
+          >
+            <span className="hero-year-sep" aria-hidden="true">·</span>
+            <span className="hero-year-brand">QUATRO</span>
+          </a>
+        </span>
       </div>
-    </header>
+      <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${progress})` }}
+          aria-hidden="true"
+        />
+        <div className="container navbar-inner">
+          {/* Hamburger */}
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="primary-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span aria-hidden="true" className="nav-toggle-bars" />
+          </button>
+
+          {/* Links */}
+          <nav id="primary-nav" className={`nav ${open ? "is-open" : ""}`} aria-label="Primary">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={activeHref === link.href ? "is-active" : ""}
+                onClick={() => {
+                  setOpen(false);
+                  if (link.href === "#top") {
+                    window.dispatchEvent(new Event("quatro:home"));
+                  }
+                }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

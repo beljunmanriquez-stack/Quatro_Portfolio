@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { members } from "@/data/team";
 import { workCategories, works, worksIntro } from "@/data/works";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -11,14 +11,25 @@ import WorkDialog from "./WorkDialog";
 export default function Works() {
   const ref = useRef(null);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [activeLeadId, setActiveLeadId] = useState("");
   const [selectedWork, setSelectedWork] = useState(null);
   const [selectedMember, setSelectedMember] = useState(null);
   useScrollReveal(ref);
 
-  const filteredWorks =
-    activeCategory === "All"
-      ? works
-      : works.filter((item) => item.category === activeCategory);
+  useEffect(() => {
+    const handleWorksFilter = (event) => {
+      setActiveLeadId(event.detail.leadId);
+      setActiveCategory("All");
+    };
+
+    window.addEventListener("quatro:works-filter", handleWorksFilter);
+    return () => window.removeEventListener("quatro:works-filter", handleWorksFilter);
+  }, []);
+
+  const filteredWorks = works.filter((item) => (
+    (activeCategory === "All" || item.category === activeCategory) &&
+    (!activeLeadId || item.leadId === activeLeadId)
+  ));
 
   const openLeadProfile = (leadId) => {
     const found = members.find((m) => m.id === leadId);
@@ -48,6 +59,19 @@ export default function Works() {
                 {category}
               </button>
             ))}
+            <label className="works-owner-filter">
+              <span>BY</span>
+              <select
+                aria-label="Filter works by creator"
+                value={activeLeadId}
+                onChange={(event) => setActiveLeadId(event.target.value)}
+              >
+                <option value="">All Creators</option>
+                {members.map((member) => (
+                  <option key={member.id} value={member.id}>{member.name}</option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
 
@@ -71,8 +95,23 @@ export default function Works() {
               role="button"
               aria-label={`Open ${work.title} case study`}
             >
-              <div className="work-card-banner" style={{ background: work.gradient }}>
-                {work.images?.length > 0 && (
+              <div
+                className={`work-card-banner ${work.thumbnail ? "has-thumbnail" : ""}`}
+                style={{ background: work.gradient }}
+              >
+                {work.thumbnail && (
+                  <>
+                    <Image
+                      src={work.thumbnail}
+                      alt=""
+                      fill
+                      sizes="(max-width: 760px) 90vw, 33vw"
+                      className={`work-card-thumbnail ${work.thumbnailFit === "contain" ? "is-contained" : ""}`}
+                    />
+                    <div className="work-card-thumbnail-overlay" aria-hidden="true" />
+                  </>
+                )}
+                {!work.thumbnail && work.images?.length > 0 && (
                   <div className="work-card-image-grid" aria-label={`${work.title} preview`}>
                     {work.images.slice(0, 3).map((image, imageIndex) => (
                       <Image

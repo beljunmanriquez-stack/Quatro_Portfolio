@@ -3,8 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { members } from "@/data/team";
+import { tools } from "@/data/tools";
 import { works } from "@/data/works";
 import WorkDialog from "./WorkDialog";
+
+const skillIconMarks = {
+  "Next.js": "N",
+  "Tailwind CSS": "TW",
+  TypeScript: "TS",
+  React: "R",
+  "Node.js": "JS",
+  "UI/UX": "UX",
+  Prototyping: "P",
+};
 
 export default function MemberDialog({ member, onClose, onSelectMember }) {
   const ref = useRef(null);
@@ -98,9 +109,27 @@ export default function MemberDialog({ member, onClose, onSelectMember }) {
                 <section className="profile-stack" aria-label="Primary stack and tools">
                   <span className="profile-section-label">PRIMARY STACK &amp; TOOLS</span>
                   <ul className="profile-stack-list">
-                    {member.skills?.map((skill) => (
-                      <li key={skill}>{skill}</li>
-                    ))}
+                    {member.skills?.map((skill) => {
+                      const tool = tools.find((item) => item.name === skill);
+                      return (
+                        <li key={skill}>
+                          {tool ? (
+                            <Image
+                              className="profile-stack-icon"
+                              src={tool.icon}
+                              alt=""
+                              width={32}
+                              height={32}
+                            />
+                          ) : (
+                            <span className="profile-stack-icon-mark" aria-hidden="true">
+                              {skillIconMarks[skill] || skill.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span>{skill}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
 

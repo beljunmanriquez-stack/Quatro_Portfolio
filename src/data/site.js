@@ -8,7 +8,7 @@ export const site = {
   tagline: "Four specialists. One vision. End-to-end digital craft.",
   description:
     "QUATRO is a multidisciplinary quartet uniting UI/UX architecture, brand identity, graphic storytelling, and full-stack Next.js engineering. We collaborate seamlessly from initial wireframe to production launch.",
-  email: "team@example.com",
+  email: "quatroportfolio@gmail.com",
   tools: ["Figma", "Next.js", "Illustrator", "Photoshop", "Canva"],
 };
 

@@ -21,7 +21,6 @@ export default function Footer() {
             <p className="footer-tagline">{site.tagline}</p>
             <p className="footer-desc">{site.description}</p>
             <div className="footer-status-pill">
-              <span className="footer-status-dot" aria-hidden="true" />
               <span>{site.availability}</span>
             </div>
             <ul className="footer-tools" aria-label="Core design and development tools">

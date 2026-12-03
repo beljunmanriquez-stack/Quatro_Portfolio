@@ -17,6 +17,7 @@ export const works = [
     leadId: "manriquez",
     leadName: "BELJUN MANRIQUEZ",
     gradient: "linear-gradient(135deg, #16b7bb 0%, #0866a5 52%, #081b3d 100%)",
+    thumbnail: "/images/works/gadgethive.png",
     challenge:
       "Create a polished, conversion-focused electronics storefront that presents product categories clearly while keeping shopping interactions intuitive across desktop and mobile.",
     outcome:
@@ -34,6 +35,8 @@ export const works = [
     leadId: "manriquez",
     leadName: "BELJUN MANRIQUEZ",
     gradient: "linear-gradient(135deg, #d93a20 0%, #9d1716 52%, #4b1118 100%)",
+    thumbnail: "/images/works/beljun-tofu-promo.png",
+    thumbnailFit: "contain",
     challenge:
       "Create high-impact square compositions with readable type, appetizing product focus, and a consistent promotional visual language.",
     outcome:
@@ -56,6 +59,7 @@ export const works = [
     leadId: "manriquez",
     leadName: "BELJUN MANRIQUEZ",
     gradient: "linear-gradient(135deg, #ef7f32 0%, #bd3f1d 52%, #4a1721 100%)",
+    thumbnail: "/images/works/beljun-burger-hauz.png",
     challenge:
       "Present a warm, food-forward brand experience while keeping menu information, team stories, and contact actions clear across mobile and desktop.",
     outcome:

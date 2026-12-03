@@ -8,6 +8,10 @@ import CurtainCanvas from "./CurtainCanvas";
 
 const SLIDE_INTERVAL = 5500;
 
+function isWithinOpenDialog(target) {
+  return target instanceof Element && target.closest("dialog[open]") !== null;
+}
+
 export default function HeroSlider() {
   const [slide, setSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -17,10 +21,17 @@ export default function HeroSlider() {
   const lastScrollTime = useRef(0);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
+  const dialogTouch = useRef(false);
   const isDragging = useRef(false);
   const dragStartX = useRef(0);
 
   const total = members.length + 1; // 0 = Team Portfolio brand slide, 1..4 = members
+
+  useEffect(() => {
+    const showHomeSlide = () => setSlide(0);
+    window.addEventListener("quatro:home", showHomeSlide);
+    return () => window.removeEventListener("quatro:home", showHomeSlide);
+  }, []);
 
   // Manual navigation helpers
   const nextSlide = useCallback(() => {
@@ -40,6 +51,7 @@ export default function HeroSlider() {
     clearInterval(timerRef.current);
     if (!isPaused) {
       timerRef.current = setInterval(() => {
+        if (document.querySelector("dialog[open]")) return;
         setSlide((current) => (current + 1) % total);
       }, SLIDE_INTERVAL);
     }
@@ -50,12 +62,23 @@ export default function HeroSlider() {
     return () => clearInterval(timerRef.current);
   }, [startTimer, slide]);
 
+  useEffect(() => {
+    const resumeAfterDialogClose = () => {
+      if (!document.querySelector("dialog[open]")) startTimer();
+    };
+
+    document.addEventListener("close", resumeAfterDialogClose, true);
+    return () => document.removeEventListener("close", resumeAfterDialogClose, true);
+  }, [startTimer]);
+
   // Handle Wheel Scroll (Mouse Wheel & Trackpad vertical/horizontal)
   useEffect(() => {
     const el = sliderRef.current;
     if (!el) return;
 
     const handleWheel = (e) => {
+      if (isWithinOpenDialog(e.target)) return;
+
       // Check if user is at the top of the page (viewing hero slider)
       const rect = el.getBoundingClientRect();
       const isAtHero = Math.abs(rect.top) < 15;
@@ -100,11 +123,19 @@ export default function HeroSlider() {
 
   // Touch Swipe (Mobile & Tablet)
   const handleTouchStart = (e) => {
+    dialogTouch.current = isWithinOpenDialog(e.target);
+    if (dialogTouch.current) return;
+
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e) => {
+    if (dialogTouch.current || isWithinOpenDialog(e.target)) {
+      dialogTouch.current = false;
+      return;
+    }
+
     const diffX = touchStartX.current - e.changedTouches[0].clientX;
     const diffY = touchStartY.current - e.changedTouches[0].clientY;
 
@@ -119,6 +150,8 @@ export default function HeroSlider() {
 
   // Mouse Drag (Desktop)
   const handleMouseDown = (e) => {
+    if (isWithinOpenDialog(e.target)) return;
+
     // Only drag on non-button/non-link targets
     if (e.target.closest("button") || e.target.closest("a")) return;
     isDragging.current = true;
@@ -126,6 +159,11 @@ export default function HeroSlider() {
   };
 
   const handleMouseUp = (e) => {
+    if (isWithinOpenDialog(e.target)) {
+      isDragging.current = false;
+      return;
+    }
+
     if (!isDragging.current) return;
     isDragging.current = false;
     const diffX = dragStartX.current - e.clientX;
@@ -138,6 +176,8 @@ export default function HeroSlider() {
   // Keyboard navigation (Arrow keys)
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (document.querySelector("dialog[open]")) return;
+
       const el = sliderRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -175,15 +215,6 @@ export default function HeroSlider() {
       onMouseUp={handleMouseUp}
     >
       <CurtainCanvas />
-      {slide === 0 && (
-        <div className="hero-year-mark" aria-label="2026 Quatro">
-          <span>2026</span>
-          <span className="hero-year-right">
-            <span className="hero-year-sep" aria-hidden="true">·</span>
-            <span className="hero-year-brand">QUATRO</span>
-          </span>
-        </div>
-      )}
 
       {/* ── Slide 0: Brand / Team Portfolio Landing (First Part) ── */}
       <div className={`hero-slide hero-brand-slide ${slide === 0 ? "is-active" : ""}`}>
@@ -248,41 +279,56 @@ export default function HeroSlider() {
         >
           <div className="hs-grid-bg" aria-hidden="true" />
           <div className="hero-blue-wash" aria-hidden="true" />
-          <div className="hero-member-copy">
-            <h2>
-              <span>{member.firstName}</span>
-              <strong>{member.lastName}</strong>
-            </h2>
-            <p className="hero-member-roles">
-              {(member.roleBadges || [member.role]).map((badge, i) => (
-                <span key={badge}>
-                  {i > 0 && <span className="hero-role-sep" aria-hidden="true">|</span>}
-                  {badge}
-                </span>
-              ))}
-            </p>
-            <span>{member.shortBio || member.bio}</span>
-            <button
-              type="button"
-              className="hero-member-btn"
-              onClick={() => setProfileMember(member)}
-            >
-              <span>See works</span>
-              <span className="hero-btn-arrow" aria-hidden="true">→</span>
-            </button>
+          <div className="hero-member-layout">
+            <div className="hero-member-copy">
+              <h2>
+                <span>{member.firstName}</span>
+                <strong>{member.lastName}</strong>
+              </h2>
+              <p className="hero-member-roles">
+                {(member.roleBadges || [member.role]).map((badge, i) => (
+                  <span key={badge}>
+                    {i > 0 && <span className="hero-role-sep" aria-hidden="true">|</span>}
+                    {badge}
+                  </span>
+                ))}
+              </p>
+              <span>{member.shortBio || member.bio}</span>
+              <div className="hero-member-actions">
+                <a
+                  className="hero-member-btn"
+                  href="#works"
+                  onClick={() => window.dispatchEvent(new CustomEvent("quatro:works-filter", {
+                    detail: { leadId: member.id },
+                  }))}
+                >
+                  <span>See {member.firstName}&apos;s Work</span>
+                  <span className="hero-btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <button
+                  type="button"
+                  className="hero-member-profile-link"
+                  onClick={() => setProfileMember(member)}
+                >
+                  View Profile <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <div className="hero-member-photo">
+              <span className="hero-portrait-backlight" aria-hidden="true" />
+              <Image
+                src={member.photo}
+                alt={`${member.firstName} ${member.lastName}`}
+                fill
+                className={`hero-portrait hero-portrait-${member.id}`}
+                sizes="(max-width: 760px) 87vw, 65vw"
+                style={{ objectFit: "contain", objectPosition: "bottom right" }}
+                unoptimized
+                priority={slide === index + 1}
+              />
+            </div>
           </div>
-          <div className="hero-member-photo">
-            <Image
-              src={member.photo}
-              alt={`${member.firstName} ${member.lastName}`}
-              fill
-              className={`hero-portrait hero-portrait-${member.id}`}
-              sizes="(max-width: 760px) 87vw, 65vw"
-              style={{ objectFit: "contain", objectPosition: "bottom right" }}
-              unoptimized
-              priority={slide === index + 1}
-            />
-          </div>
+          <div className="hero-member-bottom-vignette" aria-hidden="true" />
         </article>
       ))}
 
