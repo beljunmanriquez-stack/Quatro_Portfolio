@@ -82,7 +82,7 @@ export const members = [
 ];
 
 export const aboutStats = [
-  { value: "4", label: "Specialists", accent: "blue" },
-  { value: "9", label: "Featured Works", accent: "white" },
-  { value: "100%", label: "Responsive Craft", accent: "blue" },
+  { value: "4", label: "Team Members", accent: "blue" },
+  { value: "9", label: "Featured Projects", accent: "white" },
+  { value: "4", label: "Service Areas", accent: "blue" },
 ];
