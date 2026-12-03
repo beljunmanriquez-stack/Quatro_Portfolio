@@ -99,20 +99,53 @@ export const works = [
       "Produced a 28-page brand book, custom vector icons, and digital stationery assets.",
   },
   {
-    id: "tech-expo-visual-campaign",
-    category: "Graphic Design",
+    id: "healfile",
+    category: "UI/UX",
     badge: "Case Study",
-    tags: ["Photoshop", "Canva", "Illustrator"],
-    title: "Tech Expo Visual Campaign",
+    tags: ["Figma", "UX Research", "Medical Records"],
+    title: "HealFile",
     description:
-      "Keynote stage visuals, promotional posters, and social media kit for a regional technology showcase.",
+      "A medical records management system designed to organize patient information and make healthcare workflows easier to navigate.",
     leadId: "barayuga",
     leadName: "LIEBERT BARAYUGA",
-    gradient: "linear-gradient(135deg, #5442f5 0%, #1d35a8 54%, #07143a 100%)",
+    gradient: "linear-gradient(135deg, #35c5b7 0%, #16799f 52%, #10244c 100%)",
     challenge:
-      "Maintain visual hierarchy and readability across large-format LED screens and mobile feeds.",
+      "Present sensitive and frequently used medical information in a clear, secure-feeling interface while keeping common records tasks efficient for authorized users.",
     outcome:
-      "Boosted event registration engagement by 42% with cohesive motion-ready graphic templates.",
+      "Created a structured interface for patient profiles, medical records, appointments, and document management with clear navigation and consistent information hierarchy.",
+  },
+  {
+    id: "kaon-ta-davao",
+    category: "Web Dev",
+    badge: "Case Study",
+    tags: ["HTML", "CSS", "JavaScript"],
+    title: "Kaon ta Davao",
+    description:
+      "A food-related website showcasing Davao City's restaurants, dishes, and memorable dining experiences.",
+    leadId: "barayuga",
+    leadName: "LIEBERT BARAYUGA",
+    gradient: "linear-gradient(135deg, #ffad32 0%, #e86633 52%, #7d241f 100%)",
+    challenge:
+      "Present local food destinations and dining stories in an appetizing, easy-to-browse experience that works across screen sizes.",
+    outcome:
+      "Built a responsive, food-focused website with engaging visual sections, destination highlights, menu features, and clear calls to explore Davao dining.",
+  },
+  {
+    id: "canopy",
+    category: "UI/UX",
+    badge: "Case Study",
+    tags: ["Android", "Java", "Mobile App"],
+    title: "Canopy",
+    description:
+      "A mobile application that connects people through prayer and worship in a digital spiritual community.",
+    leadId: "barayuga",
+    leadName: "LIEBERT BARAYUGA",
+    repositoryUrl: "https://github.com/liebertbarayuga-cpu/Barayuga2",
+    gradient: "linear-gradient(135deg, #70a3ff 0%, #4f55c8 52%, #25205a 100%)",
+    challenge:
+      "Create a welcoming and respectful mobile experience that makes prayer, worship, and community connection feel accessible and personal.",
+    outcome:
+      "Designed a cohesive mobile interface for community engagement, prayer activities, worship content, and meaningful spiritual interactions.",
   },
   {
     id: "pulse-analytics-portal",

@@ -50,15 +50,15 @@ export const members = [
     photo: "/images/team/barayuga.png",
     photo2: "/images/team/liebert.png",
     shortBio:
-      "Specializes in high-impact promotional visuals, print layouts, and social media design systems tailored for audience engagement.",
-    bio: "Liebert transforms raw concepts into bold graphic compositions, handling photo compositing, layout hierarchy, and promotional campaign assets with meticulous attention to visual contrast.",
+      "Creates clear, engaging digital experiences across medical management, food discovery, and mobile community platforms.",
+    bio: "Liebert designs user-focused interfaces and cohesive visual systems for web and mobile products. His work connects user needs, information hierarchy, and polished presentation across HealFile, Kaon ta Davao, and Canopy.",
     contributions: [
-      "Designed the Tech Expo keynote and social campaign kit",
-      "Expert in high-contrast photo retouching and poster layout",
-      "Builds reusable social media template ecosystems",
+      "Designed medical records workflows for HealFile",
+      "Created an immersive food and dining showcase for Kaon ta Davao",
+      "Built the visual experience and community flows for Canopy",
     ],
-    skills: ["Photoshop", "Illustrator", "Canva", "After Effects"],
-    featuredWorkId: "tech-expo-visual-campaign",
+    skills: ["Figma", "Photoshop", "Illustrator", "UI/UX", "Prototyping"],
+    featuredWorkId: "canopy",
   },
   {
     id: "go",
