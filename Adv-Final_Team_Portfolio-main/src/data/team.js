@@ -26,7 +26,7 @@ export const members = [
     lastName: "Magandam",
     name: "Kemberly Magandam",
     role: "Brand Designer",
-    roleBadges: ["BRAND DESIGNER", "VISUAL STRATEGIST"],
+    roleBadges: ["BRAND DESIGNER", "VISUAL DESIGNER"],
     photo: "/images/team/magandam.png",
     photo2: "/images/team/kem.png",
     shortBio:
@@ -44,8 +44,8 @@ export const members = [
     firstName: "Liebert",
     lastName: "Barayuga",
     name: "Liebert Barayuga",
-    role: "Graphic Designer",
-    roleBadges: ["GRAPHIC DESIGNER", "MOTION & LAYOUT"],
+    role: "UI/UX Designer",
+    roleBadges: ["UI/UX DESIGNER", "PRODUCT DESIGNER"],
     photo: "/images/team/barayuga.png",
     photo2: "/images/team/liebert.png",
     shortBio:
@@ -64,8 +64,8 @@ export const members = [
     firstName: "Kurt",
     lastName: "Go",
     name: "Kurt Go",
-    role: "Full-Stack Developer",
-    roleBadges: ["FULL-STACK DEVELOPER", "PRODUCT DESIGNER"],
+    role: "Web & Mobile App Developer",
+    roleBadges: ["WEB DEVELOPER", "ANDROID APP DEVELOPER"],
     photo: "/images/team/go.png",
     photo2: "/images/team/kurt.png",
     shortBio:
