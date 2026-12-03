@@ -83,6 +83,6 @@ export const members = [
 
 export const aboutStats = [
   { value: "4", label: "Specialists", accent: "blue" },
-  { value: "20+", label: "Projects Created", accent: "white" },
+  { value: "9", label: "Featured Works", accent: "white" },
   { value: "100%", label: "Responsive Craft", accent: "blue" },
 ];

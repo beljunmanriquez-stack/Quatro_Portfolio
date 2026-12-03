@@ -86,9 +86,9 @@ export default function About() {
 
       <div className="about-content">
         <p className="about-summary" data-reveal>
-          <strong>QUATRO</strong> is a multidisciplinary quartet uniting UI/UX architecture, brand identity, graphic
-          storytelling, and full-stack Next.js engineering. We collaborate seamlessly from initial wireframe to
-          production launch.
+          <strong>QUATRO</strong> is a four-member design and development team creating useful digital experiences.
+          We bring together UI/UX design, web and e-commerce development, Android app development, and campaign
+          graphics for needs like medical records, travel planning, online shopping, and community connection.
         </p>
 
         <ul className="about-stats" data-reveal style={{ "--reveal-delay": "90ms" }}>
