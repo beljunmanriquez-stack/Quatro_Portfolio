@@ -2806,6 +2806,11 @@ a.contact-info-value:hover {
   background: linear-gradient(145deg, rgba(42, 116, 255, 0.42), rgba(17, 48, 122, 0.68));
   color: #3b82f6;
 }
+.contact-inquiry-icon.is-success {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.22), rgba(17, 92, 63, 0.48));
+  color: #4ade80;
+}
 .contact-inquiry-icon svg {
   width: 23px;
   height: 23px;
@@ -2829,48 +2834,11 @@ a.contact-info-value:hover {
   font-size: 0.84rem;
   line-height: 1.5;
 }
-.contact-inquiry-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0.9rem;
-  border: 1px solid rgba(95, 145, 255, 0.2);
-  border-radius: 12px;
-  background: rgba(5, 15, 37, 0.68);
-}
-.contact-inquiry-summary > div {
-  min-width: 0;
-}
-.contact-inquiry-summary dt {
-  margin-bottom: 0.24rem;
-  color: #82adff;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.contact-inquiry-summary dd {
-  margin: 0;
-  color: #f0f5ff;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-.contact-inquiry-details {
-  grid-column: 1 / -1;
-}
-.contact-inquiry-details dd {
-  max-height: 7rem;
-  overflow-y: auto;
-  white-space: pre-wrap;
-}
 .contact-inquiry-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
-.contact-inquiry-gmail,
 .contact-inquiry-secondary {
   display: inline-flex;
   min-height: 44px;
@@ -2886,50 +2854,20 @@ a.contact-info-value:hover {
   cursor: pointer;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.contact-inquiry-gmail {
-  grid-column: 1 / -1;
-  border-color: rgba(110, 165, 255, 0.55);
-  background: linear-gradient(110deg, #256bff 0%, #174ee3 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 26px rgba(26, 86, 255, 0.42);
-}
-.contact-inquiry-gmail:hover,
-.contact-inquiry-gmail:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 32px rgba(30, 96, 255, 0.62);
-}
 .contact-inquiry-secondary {
   background: rgba(16, 30, 68, 0.6);
+}
+.contact-inquiry-success-close {
+  width: 100%;
 }
 .contact-inquiry-secondary:hover,
 .contact-inquiry-secondary:focus-visible {
   border-color: rgba(130, 175, 255, 0.7);
   background: rgba(24, 52, 126, 0.62);
 }
-.contact-inquiry-gmail:focus-visible,
 .contact-inquiry-secondary:focus-visible {
   outline: 2px solid #79a8ff;
   outline-offset: 3px;
-}
-.contact-inquiry-copy-error {
-  margin: -0.25rem 0 0;
-  color: #ffb4b4;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-@media (max-width: 480px) {
-  .contact-inquiry-summary {
-    grid-template-columns: 1fr;
-  }
-  .contact-inquiry-details {
-    grid-column: auto;
-  }
-  .contact-inquiry-actions {
-    grid-template-columns: 1fr;
-  }
-  .contact-inquiry-gmail {
-    grid-column: auto;
-  }
 }
 @media (max-width: 760px) {
   .contact-layout {

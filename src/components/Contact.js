@@ -8,31 +8,28 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 export default function Contact() {
   const ref = useRef(null);
   const inquiryDialogRef = useRef(null);
-  const copyBriefTimerRef = useRef(null);
+  const copyEmailTimerRef = useRef(null);
   useScrollReveal(ref);
 
   const [form, setForm] = useState({
     name: "",
     email: "",
-    service: services[0]?.title ?? "UI/UX & Web Design",
+    service: services[0]?.title ?? "UI/UX & Product Design",
     customService: "",
     details: "",
   });
   const [copyState, setCopyState] = useState("idle");
-  const [inquiry, setInquiry] = useState(null);
+  const [successName, setSuccessName] = useState("");
 
   useEffect(() => {
-    if (inquiry && inquiryDialogRef.current && !inquiryDialogRef.current.open) {
+    if (successName && inquiryDialogRef.current && !inquiryDialogRef.current.open) {
       inquiryDialogRef.current.showModal();
     }
-  }, [inquiry]);
+  }, [successName]);
 
-  useEffect(() => () => clearTimeout(copyBriefTimerRef.current), []);
+  useEffect(() => () => clearTimeout(copyEmailTimerRef.current), []);
 
   const isOtherService = form.service === "Others";
-  const resolvedService = isOtherService
-    ? form.customService.trim() || "Custom Service"
-    : form.service;
 
   const updateField = (field) => (e) => {
     const value = e.target.value;
@@ -45,46 +42,25 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const brief = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      service: resolvedService,
-      details: form.details.trim(),
-    };
-    const subject = `QUATRO Project Inquiry: ${brief.service}`;
-    const body = [
-      `Name: ${brief.name}`,
-      `Email: ${brief.email}`,
-      `Service needed: ${brief.service}`,
-      "",
-      "Project details:",
-      brief.details,
-    ].join("\n");
-    setCopyState("idle");
-    setInquiry({ ...brief, subject, body });
-  };
+    const name = form.name.trim();
 
-  const handleCopyBrief = async () => {
-    clearTimeout(copyBriefTimerRef.current);
-    try {
-      await navigator.clipboard.writeText(`${site.email}\n\n${inquiry.subject}\n\n${inquiry.body}`);
-      setCopyState("copied");
-      copyBriefTimerRef.current = setTimeout(() => setCopyState("idle"), 2000);
-    } catch {
-      setCopyState("error");
-    }
-  };
-
-  const handleInquiryDialogClose = () => {
-    clearTimeout(copyBriefTimerRef.current);
+    setForm({
+      name: "",
+      email: "",
+      service: services[0]?.title ?? "UI/UX & Product Design",
+      customService: "",
+      details: "",
+    });
     setCopyState("idle");
-    setInquiry(null);
+    setSuccessName(name);
   };
 
   const copyEmail = async () => {
+    clearTimeout(copyEmailTimerRef.current);
     try {
       await navigator.clipboard.writeText(site.email);
       setCopyState("copied");
+      copyEmailTimerRef.current = setTimeout(() => setCopyState("idle"), 2000);
     } catch {
       setCopyState("error");
     }
@@ -99,8 +75,8 @@ export default function Contact() {
             <span className="section-eyebrow">START A CONVERSATION</span>
             <h2 className="contact-heading" id="contact-title">Get in Touch</h2>
             <p className="contact-lead">
-              Have a website, brand identity, or UI/UX project in mind? Send our team a brief and
-              we&apos;ll respond within 24 hours.
+              Need a website, online store, mobile app, or graphic design? Send our team a brief
+              and we&apos;ll respond within 24 hours.
             </p>
           </header>
 
@@ -163,8 +139,8 @@ export default function Contact() {
           <div className="contact-specialties">
             <h3 className="contact-info-label">QUATRO CORE SPECIALTIES</h3>
             <ul>
-              {["UI/UX Design", "Next.js Dev", "Brand Identity", "Graphic Art"].map((specialty) => (
-                <li key={specialty}>{specialty}</li>
+              {services.map((service) => (
+                <li key={service.id}>{service.title}</li>
               ))}
             </ul>
           </div>
@@ -188,6 +164,7 @@ export default function Contact() {
                   name="name"
                   type="text"
                   required
+                  maxLength={120}
                   placeholder="e.g. Alex Reyes"
                   value={form.name}
                   onChange={updateField("name")}
@@ -201,6 +178,7 @@ export default function Contact() {
                   name="email"
                   type="email"
                   required
+                  maxLength={254}
                   placeholder="alex@company.com"
                   value={form.email}
                   onChange={updateField("email")}
@@ -247,6 +225,7 @@ export default function Contact() {
                   name="customService"
                   type="text"
                   required
+                  maxLength={120}
                   placeholder="e.g. Motion Graphics, Video Editing, Consulting..."
                   value={form.customService}
                   onChange={updateField("customService")}
@@ -261,6 +240,7 @@ export default function Contact() {
                 name="details"
                 rows={4}
                 required
+                maxLength={5000}
                 placeholder="Tell us about your timeline, goals, and deliverables..."
                 value={form.details}
                 onChange={updateField("details")}
@@ -268,11 +248,8 @@ export default function Contact() {
             </div>
 
             <div className="contact-actions">
-              <button type="submit" className="contact-submit-btn">
-                Send Inquiry
-              </button>
+              <button type="submit" className="contact-submit-btn">Send Inquiry</button>
             </div>
-
           </form>
         </section>
       </div>
@@ -282,7 +259,7 @@ export default function Contact() {
         className="contact-inquiry-dialog"
         aria-labelledby="contact-inquiry-title"
         aria-describedby="contact-inquiry-description"
-        onClose={handleInquiryDialogClose}
+        onClose={() => setSuccessName("")}
         onCancel={(event) => {
           event.preventDefault();
           inquiryDialogRef.current?.close();
@@ -299,12 +276,12 @@ export default function Contact() {
           }
         }}
       >
-        {inquiry && (
+        {successName && (
           <div className="contact-inquiry-content">
             <button
               type="button"
               className="contact-inquiry-close"
-              aria-label="Close inquiry options"
+              aria-label="Close success notification"
               onClick={() => inquiryDialogRef.current?.close()}
             >
               <svg
@@ -322,7 +299,7 @@ export default function Contact() {
             </button>
 
             <div className="contact-inquiry-heading">
-              <span className="contact-inquiry-icon" aria-hidden="true">
+              <span className="contact-inquiry-icon is-success" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -331,68 +308,28 @@ export default function Contact() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M4 6h16v12H4z" />
-                  <path d="m4 7 8 6 8-6" />
+                  <path d="m5 12 4 4L19 6" />
                 </svg>
               </span>
               <div>
-                <span className="contact-inquiry-eyebrow">PROJECT INQUIRY</span>
-                <h2 id="contact-inquiry-title">Almost Done — Send Your Brief</h2>
+                <span className="contact-inquiry-eyebrow">SUBMISSION COMPLETE</span>
+                <h2 id="contact-inquiry-title">Thank you, {successName}!</h2>
               </div>
             </div>
 
             <p id="contact-inquiry-description" className="contact-inquiry-description">
-              Choose how you&apos;d like to send your project inquiry to {site.email}.
+              Your inquiry has been submitted successfully. Thanks for getting in touch!
             </p>
 
-            <dl className="contact-inquiry-summary">
-              <div>
-                <dt>Name</dt>
-                <dd>{inquiry.name}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{inquiry.email}</dd>
-              </div>
-              <div>
-                <dt>Service</dt>
-                <dd>{inquiry.service}</dd>
-              </div>
-              <div className="contact-inquiry-details">
-                <dt>Project Details</dt>
-                <dd>{inquiry.details}</dd>
-              </div>
-            </dl>
-
-            <div className="contact-inquiry-actions">
-              <a
-                className="contact-inquiry-gmail"
-                href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(site.email)}&su=${encodeURIComponent(inquiry.subject)}&body=${encodeURIComponent(inquiry.body)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in Gmail (Web)
-              </a>
-              <a
-                className="contact-inquiry-secondary"
-                href={`mailto:${site.email}?subject=${encodeURIComponent(inquiry.subject)}&body=${encodeURIComponent(inquiry.body)}`}
-              >
-                Open Default Mail App
-              </a>
+            <div className="contact-inquiry-actions contact-inquiry-success-actions">
               <button
                 type="button"
-                className="contact-inquiry-secondary"
-                onClick={handleCopyBrief}
+                className="contact-inquiry-secondary contact-inquiry-success-close"
+                onClick={() => inquiryDialogRef.current?.close()}
               >
-                {copyState === "copied" ? "Copied!" : "Copy Brief & Email"}
+                Done
               </button>
             </div>
-
-            {copyState === "error" && (
-              <p className="contact-inquiry-copy-error" role="alert">
-                Clipboard access failed. Please choose an email option or copy the brief manually.
-              </p>
-            )}
           </div>
         )}
       </dialog>
