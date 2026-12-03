@@ -67,38 +67,6 @@ export const works = [
     url: "https://burgerhauz.vercel.app/",
   },
   {
-    id: "quatro-design-system",
-    category: "UI/UX",
-    badge: "Case Study",
-    tags: ["Figma", "Next.js", "Tailwind CSS"],
-    title: "Quatro Design System",
-    description:
-      "Multi-device component library and royal-blue visual identity engineered for modern web apps.",
-    leadId: "manriquez",
-    leadName: "BELJUN MANRIQUEZ",
-    gradient: "linear-gradient(135deg, #1b4fff 0%, #0d2b8a 52%, #06133a 100%)",
-    challenge:
-      "Unify typography, dark-mode contrast, and reusable interactive patterns across 4 team portfolios.",
-    outcome:
-      "Delivered 35+ accessible UI components in Figma and Tailwind CSS with zero layout shift.",
-  },
-  {
-    id: "nova-brand-identity",
-    category: "Branding",
-    badge: "Case Study",
-    tags: ["Illustrator", "Photoshop", "Figma"],
-    title: "Nova Brand Identity",
-    description:
-      "Complete visual identity, geometric logo suite, and typography guidelines for a regional tech startup.",
-    leadId: "magandam",
-    leadName: "KEMBERLY MAGANDAM",
-    gradient: "linear-gradient(135deg, #0099c8 0%, #1648c4 56%, #07153d 100%)",
-    challenge:
-      "Create an energetic yet authoritative brand mark adaptable from mobile app icons to event banners.",
-    outcome:
-      "Produced a 28-page brand book, custom vector icons, and digital stationery assets.",
-  },
-  {
     id: "healfile",
     category: "UI/UX",
     badge: "Case Study",

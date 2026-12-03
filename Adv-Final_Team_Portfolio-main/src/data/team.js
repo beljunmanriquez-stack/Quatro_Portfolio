@@ -33,12 +33,11 @@ export const members = [
       "Crafts cohesive visual identities, typography systems, and digital campaign assets that give brands an unmistakable presence.",
     bio: "Kemberly oversees brand storytelling and visual consistency across client deliverables, specializing in vector illustration, editorial layouts, and color systems that resonate across digital and print touchpoints.",
     contributions: [
-      "Directed end-to-end brand identity guidelines for Nova Tech",
+      "Develops visual identity guidelines across client projects",
       "Created custom vector icon suites and typographic hierarchies",
       "Leads creative direction and client presentation decks",
     ],
     skills: ["Illustrator", "Photoshop", "Canva", "Figma"],
-    featuredWorkId: "nova-brand-identity",
   },
   {
     id: "barayuga",

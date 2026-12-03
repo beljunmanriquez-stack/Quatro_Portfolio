@@ -30,7 +30,7 @@ export default function MemberDialog({ member, onClose, onSelectMember }) {
     if (e.target === ref.current) ref.current.close();
   };
 
-  const featuredWork = works.find((w) => w.id === member.featuredWorkId) || works[0];
+  const featuredWork = works.find((w) => w.id === member.featuredWorkId);
 
   return (
     <>

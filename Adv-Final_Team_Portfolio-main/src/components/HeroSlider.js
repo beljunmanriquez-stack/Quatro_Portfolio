@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { members } from "@/data/team";
+import { works } from "@/data/works";
 import MemberDialog from "./MemberDialog";
 import CurtainCanvas from "./CurtainCanvas";
 
@@ -295,16 +296,18 @@ export default function HeroSlider() {
               </p>
               <span>{member.shortBio || member.bio}</span>
               <div className="hero-member-actions">
-                <a
-                  className="hero-member-btn"
-                  href="#works"
-                  onClick={() => window.dispatchEvent(new CustomEvent("quatro:works-filter", {
-                    detail: { leadId: member.id },
-                  }))}
-                >
-                  <span>See {member.firstName}&apos;s Work</span>
-                  <span className="hero-btn-arrow" aria-hidden="true">→</span>
-                </a>
+                {works.some((work) => work.leadId === member.id) && (
+                  <a
+                    className="hero-member-btn"
+                    href="#works"
+                    onClick={() => window.dispatchEvent(new CustomEvent("quatro:works-filter", {
+                      detail: { leadId: member.id },
+                    }))}
+                  >
+                    <span>See {member.firstName}&apos;s Work</span>
+                    <span className="hero-btn-arrow" aria-hidden="true">→</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   className="hero-member-profile-link"
