@@ -70,15 +70,15 @@ export const members = [
     photo: "/images/team/go.png",
     photo2: "/images/team/kurt.png",
     shortBio:
-      "Builds scalable web applications and interactive prototypes from wireframe to deployment with performance at the core.",
-    bio: "Kurt architects full-stack web solutions and interactive product flows, ensuring fast load times, clean API integrations, and seamless user experiences across mobile and desktop viewports.",
+      "Builds digital products across online retail, travel planning, and Android app authentication.",
+    bio: "Kurt works across full-stack development and product design. His projects include Flip Soles, ExploreLog, and an Android authentication app.",
     contributions: [
-      "Engineered the Pulse Analytics real-time dashboard portal",
-      "Integrates SSR/ISR Next.js routing and dynamic data layers",
-      "Bridges product prototyping with full-stack deployment",
+      "Created an online store for fashionable footwear and apparel",
+      "Designed ExploreLog to save destinations, photos, plans, and visited places",
+      "Built an Android authentication app",
     ],
     skills: ["Next.js", "TypeScript", "React", "Figma", "Node.js"],
-    featuredWorkId: "pulse-analytics-portal",
+    featuredWorkId: "flip-soles",
   },
 ];
 

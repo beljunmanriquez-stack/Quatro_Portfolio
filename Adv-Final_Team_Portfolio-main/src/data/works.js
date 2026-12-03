@@ -148,19 +148,49 @@ export const works = [
       "Designed a cohesive mobile interface for community engagement, prayer activities, worship content, and meaningful spiritual interactions.",
   },
   {
-    id: "pulse-analytics-portal",
+    id: "flip-soles",
     category: "Web Dev",
     badge: "Case Study",
-    tags: ["Next.js", "TypeScript", "React"],
-    title: "Pulse Analytics Portal",
+    tags: ["E-commerce", "Footwear", "Apparel"],
+    title: "Flip Soles",
     description:
-      "Interactive SaaS dashboard application with real-time category filtering and responsive data cards.",
+      "An online store where customers can browse, explore, and shop for fashionable footwear and apparel.",
     leadId: "go",
     leadName: "KURT GO",
-    gradient: "linear-gradient(135deg, #0ea5e9 0%, #1545c7 55%, #07143b 100%)",
+    gradient: "linear-gradient(135deg, #f97316 0%, #db2777 52%, #4c1d95 100%)",
     challenge:
-      "Render complex project metrics smoothly on both mobile screens and widescreen monitors.",
+      "Make fashionable footwear and apparel easy to discover and shop through an online storefront.",
     outcome:
-      "Built with Next.js App Router and TypeScript, achieving a 99 Lighthouse performance score.",
+      "An e-commerce store for browsing and shopping footwear and apparel.",
+  },
+  {
+    id: "explorelog",
+    category: "UI/UX",
+    badge: "Case Study",
+    tags: ["Travel Planning", "Destinations", "Travel Journal"],
+    title: "ExploreLog",
+    description:
+      "A travel planning experience for saving dream destinations, photos, travel plans, and visited places.",
+    leadId: "go",
+    leadName: "KURT GO",
+    gradient: "linear-gradient(135deg, #14b8a6 0%, #2563eb 52%, #172554 100%)",
+    challenge:
+      "Help travelers keep future destinations, trip plans, photos, and visited places together.",
+    outcome:
+      "A travel log for organizing destinations, plans, photos, and places visited.",
+  },
+  {
+    id: "android-auth-app",
+    category: "UI/UX",
+    badge: "Case Study",
+    tags: ["Android", "Authentication", "Mobile App"],
+    title: "Android Auth App",
+    description: "An Android application centered on user authentication.",
+    leadId: "go",
+    leadName: "KURT GO",
+    gradient: "linear-gradient(135deg, #84cc16 0%, #16a34a 52%, #14532d 100%)",
+    challenge:
+      "Provide Android users with a clear and straightforward authentication experience.",
+    outcome: "An Android app focused on authentication.",
   },
 ];
